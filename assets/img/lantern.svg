@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 240" width="100" height="240">
+<defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8C69D"/><stop offset=".5" stop-color="#C5AA75"/><stop offset="1" stop-color="#9B8154"/></linearGradient>
+<linearGradient id="pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E0"/><stop offset="1" stop-color="#F4D98F"/></linearGradient>
+</defs>
+<circle cx="50" cy="128" r="62" fill="url(#glow)"/>
+<path d="M50 0 V44" stroke="#C5AA75" stroke-width="1.6"/>
+<circle cx="50" cy="12" r="2.4" fill="none" stroke="#C5AA75"/><circle cx="50" cy="26" r="2.4" fill="none" stroke="#C5AA75"/>
+<circle cx="50" cy="48" r="4.5" fill="none" stroke="url(#metal)" stroke-width="2"/>
+<path d="M28 88 Q50 50 72 88 Z" fill="url(#metal)"/>
+<path d="M44 74 Q50 62 56 74" fill="none" stroke="#FFF6DA" stroke-opacity=".6" stroke-width="1"/>
+<rect x="26" y="86" width="48" height="5" rx="1.5" fill="url(#metal)"/>
+<path d="M30 91 L70 91 L77 152 Q50 170 23 152 Z" fill="url(#pane)" fill-opacity=".92" stroke="url(#metal)" stroke-width="2"/>
+<path d="M37 150 V118 Q50 94 63 118 V150 Q50 156 37 150 Z" fill="none" stroke="#C5AA75" stroke-width="1.2"/>
+<path d="M50 99 V154 M37 128 H63" stroke="#C5AA75" stroke-opacity=".6" stroke-width=".9"/>
+<path d="M24 152 L76 152 L66 176 L34 176 Z" fill="url(#metal)"/>
+<path d="M50 176 V198" stroke="#C5AA75" stroke-width="2"/>
+<path d="M50 198 Q42 210 50 222 Q58 210 50 198Z" fill="url(#metal)"/>
+</svg>
