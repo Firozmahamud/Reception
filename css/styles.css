@@ -327,7 +327,7 @@ body.is-ready .music { opacity: 1; transform: none; pointer-events: auto; transi
 .sway { animation: sway 10s ease-in-out infinite alternate; }
 .sway--b { animation-delay: -5s; }
 
-.hero__content { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 900px; }
+.hero__content { margin-top: -3.8rem; position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 900px; }
 .hero__title { display: flex; flex-direction: column; align-items: center; margin: .7rem 0 0; line-height: 1; }
 .hero__name { font-size: clamp(4.4rem, 20vw, 9.5rem); color: var(--plum); padding: .04em .12em; text-shadow: 0 2px 30px rgba(255, 255, 255, .9); }
 .hero__amp { font: italic 400 clamp(2rem, 7vw, 3.4rem)/1 var(--serif); color: var(--gold); margin: -.15em 0 -.1em; }
@@ -662,7 +662,8 @@ body.is-ready .music { opacity: 1; transform: none; pointer-events: auto; transi
 @media (max-width: 400px) {
   .btn { white-space: normal; text-align: center; line-height: 1.35; padding: 12px 1.1rem; letter-spacing: .14em; }
   .card { padding-inline: 18px; }
-  .scroll-cue { bottom: 16px; }
+  /*.scroll-cue { bottom: 16px; }*/
+  .scroll-cue { bottom: 110px; }
 }
 /* Large monitors: keep the composition from feeling lost */
 @media (min-width: 1600px) {
