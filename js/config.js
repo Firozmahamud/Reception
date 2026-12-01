@@ -26,7 +26,7 @@ window.INVITATION_CONFIG = {
 
     /* Date as YYYY-MM-DD and time in 24-hour HH:MM.  19:30 = 7:30 PM */
     date: "2026-12-18",
-    time: "20:00",
+    time: "19:30",
 
     /* Time zone of the venue. Bangladesh = "+06:00". The countdown uses this,
        so guests abroad still see the correct moment. */
