@@ -327,7 +327,7 @@ body.is-ready .music { opacity: 1; transform: none; pointer-events: auto; transi
 .sway { animation: sway 10s ease-in-out infinite alternate; }
 .sway--b { animation-delay: -5s; }
 
-.hero__content { margin-top: -3.8rem; position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 900px; }
+.hero__content { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 900px; }
 .hero__title { display: flex; flex-direction: column; align-items: center; margin: .7rem 0 0; line-height: 1; }
 .hero__name { font-size: clamp(4.4rem, 20vw, 9.5rem); color: var(--plum); padding: .04em .12em; text-shadow: 0 2px 30px rgba(255, 255, 255, .9); }
 .hero__amp { font: italic 400 clamp(2rem, 7vw, 3.4rem)/1 var(--serif); color: var(--gold); margin: -.15em 0 -.1em; }
@@ -662,8 +662,7 @@ body.is-ready .music { opacity: 1; transform: none; pointer-events: auto; transi
 @media (max-width: 400px) {
   .btn { white-space: normal; text-align: center; line-height: 1.35; padding: 12px 1.1rem; letter-spacing: .14em; }
   .card { padding-inline: 18px; }
-  /*.scroll-cue { bottom: 16px; }*/
-  .scroll-cue { bottom: 110px; }
+  .scroll-cue { bottom: 16px; }
 }
 /* Large monitors: keep the composition from feeling lost */
 @media (min-width: 1600px) {
@@ -710,4 +709,44 @@ body.is-ready .music { opacity: 1; transform: none; pointer-events: auto; transi
 /* Notch / rounded corners in landscape */
 @supports (padding: max(0px)) {
   .wrap { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+}
+/* ==========================================================================
+   PHONE (portrait): keep the whole first screen — including the "SCROLL" cue —
+   inside the visible area, even with browser toolbars (uses small-viewport units)
+   ========================================================================== */
+@media (max-aspect-ratio: 1/1) {
+  .hero { padding-top: clamp(40px, 7svh, 80px); padding-bottom: clamp(84px, 13svh, 150px); }
+  .hero__name { font-size: clamp(3.2rem, min(20vw, 10.5svh), 9.5rem); }
+  .hero .gold-rule { margin: clamp(.6rem, 2svh, 1.5rem) auto clamp(.5rem, 1.5svh, 1.1rem); }
+  .salaam { margin-bottom: clamp(.5rem, 1.8svh, 1.4rem); }
+  .hero__date { margin-top: clamp(.4rem, 1.2svh, .9rem); }
+  .hero__place { margin-top: clamp(.2rem, .8svh, .6rem); }
+  .scroll-cue { bottom: max(16px, env(safe-area-inset-bottom)); gap: 6px; }
+  .scroll-cue i { height: clamp(24px, 4svh, 38px); }
+}
+/* Shorter phones: compact the hero a little more so everything still fits one screen */
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .crescent { width: 30px; height: 30px; margin-bottom: 0; }
+  .bismillah--hero { font-size: clamp(1.6rem, min(.8rem + 4.2vw, 7.2svh), 3.6rem); line-height: 1.4; }
+  .hero__title { margin-top: .2rem; }
+  .hero__name { font-size: clamp(2.8rem, min(18vw, 9svh), 9.5rem); }
+  .hero__amp { font-size: clamp(1.4rem, 4.2svh, 2.4rem); }
+  .hero__date { font-size: clamp(1.35rem, 3.6svh, 2rem); }
+  .hero__place { font-size: .72rem; max-width: 36ch; }
+  .hero { padding-top: clamp(32px, 5.5svh, 60px); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) {
+  .lantern { width: 54px; }
+  .hero__place { letter-spacing: .1em; }
+}
+
+/* ==========================================================================
+   SCROLL CUE — never overlaps the content on any phone.
+   On portrait screens the cue sits in its own row under the hero text (instead
+   of being pinned to the bottom edge), so the two can never collide.
+   ========================================================================== */
+@media (max-aspect-ratio: 1/1) {
+  .hero { grid-template-rows: 1fr auto; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .hero__content { align-self: center; }
+  .scroll-cue { position: static; translate: none; justify-self: center; align-self: end; bottom: auto; left: auto; margin-top: clamp(10px, 2.4svh, 22px); }
 }
