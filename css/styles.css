@@ -750,3 +750,7 @@ body.is-ready .music { opacity: 1; transform: none; pointer-events: auto; transi
   .hero__content { align-self: center; }
   .scroll-cue { position: static; translate: none; justify-self: center; align-self: end; bottom: auto; left: auto; margin-top: clamp(10px, 2.4svh, 22px); }
 }
+
+/* Open button: no dark ring on page load; a soft champagne-gold ring only for real keyboard (Tab) focus */
+.intro__btn:focus { outline: none; }
+.intro__btn:focus-visible { outline: 2px solid #C5AA75; outline-offset: 4px; border-radius: 999px; }

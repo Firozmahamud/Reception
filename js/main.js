@@ -518,6 +518,6 @@
     setTimeout(finishOpening, 3300);
   });
 
-  /* Make sure the very first thing a keyboard user can press is the open button. */
-  try { openBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  /* The open button is no longer focused automatically: that made a dark focus ring
+     appear around it on page load. Keyboard users can still reach it with the Tab key. */
 })();
